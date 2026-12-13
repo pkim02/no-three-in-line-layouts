@@ -1,0 +1,40 @@
+\usepackage[a4paper,left=23mm,right=23mm,top=26mm,bottom=23mm,headheight=23pt,headsep=20pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{112C38}
+\definecolor{stream}{HTML}{066F6A}
+\definecolor{brick}{HTML}{A14125}
+\definecolor{secondary}{HTML}{4E6574}
+\definecolor{rule}{HTML}{BBD1D4}
+\definecolor{soft}{HTML}{ECF5F2}
+\hypersetup{colorlinks=true,linkcolor=stream,urlcolor=stream,citecolor=stream,pdfauthor={},pdftitle={\papertitle}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{stream}NO THREE IN LINE}
+\fancyhead[R]{\sffamily\small\color{secondary}\heading}
+\fancyfoot[L]{\sffamily\small\color{secondary}Research note\enspace\textperiodcentered\enspace 13 December 2026 UTC}
+\fancyfoot[R]{\sffamily\small\color{secondary}Independent draft\quad \textbf{\color{ink}\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rule}\leaders\hrule height .55pt\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6.3pt}
+\setlength{\belowdisplayskip}{6.3pt}
+\setlength{\abovedisplayshortskip}{4.2pt}
+\setlength{\belowdisplayshortskip}{4.2pt}
+\renewcommand{\arraystretch}{1.17}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\pagehead}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\color{stream}\sffamily\bfseries\fontsize{13}{15.5}\selectfont #1\par}\nobreak}
+\newcommand{\minor}[1]{{\sffamily\small\color{secondary}#1\par}}
+\newcommand{\headline}[1]{\par{\color{ink}\sffamily\bfseries\fontsize{24}{27.5}\selectfont #1\par}}
+\newcommand{\rib}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/no_three_in_line/papers/#1}{#2}}
+\newcommand{\con}[2]{\href{https://rstation.ai/r/no_three_in_line/posts/#1}{#2}}
+\newcommand{\sq}{[0,1]^2}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\pos}[1]{\left(#1\right)_{\!+}}
+\AtBeginDocument{\color{ink}}

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>One set, fifteen shapes · No three in line</title>
+<style>:root{
+ --paper:#f8f8f2;--ink:#142f31;--secondary:#516763;--line:#ced9d2;--green:#13624f;
+ --orange:#c94c23;--highlight:#ed6226;--soft:#e2efe7;--white:#fffefa;
+ --serif:Georgia,"Times New Roman",serif;--sans:"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans);font-feature-settings:"tnum";-webkit-font-smoothing:antialiased}
+main{max-width:1272px;padding:0 clamp(24px,4vw,52px) 24px;margin:auto}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select{padding:0;background:transparent;border:0;cursor:pointer}
+button,a,.wordmark,.actions,.stepper,.selectbox,.values,.kicker{display:inline-flex;align-items:center}
+button{justify-content:center}
+button svg,a svg,.actions svg,.values svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+button:hover,a:hover,select:hover{color:var(--green)}
+button:focus-visible,select:focus-visible,a:focus-visible,.board:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.icons{position:absolute;height:0;width:0;pointer-events:none}
+header,footer,figcaption,.stripHead{display:flex;align-items:center;justify-content:space-between}
+header{height:70px;border-bottom:1px solid var(--line)}
+.wordmark{gap:10px;color:var(--green);font-size:13px;line-height:1.1;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.wordmark svg{width:33px;height:29px}
+.actions{gap:22px;font-size:14px;font-weight:600}
+.selectbox{position:relative}
+select{appearance:none;-webkit-appearance:none;border-radius:6px;padding:7px 31px 7px 12px;border:1px solid #bfcfc7;background:#fffc}
+.selectbox svg{width:15px;height:15px;position:absolute;right:10px;pointer-events:none}
+#review{gap:7px;color:var(--green);min-height:36px}
+#review:hover span{text-decoration:underline;text-underline-offset:4px}
+.intro{margin:clamp(16px,3.5vh,34px) auto clamp(19px,3.2vh,30px);text-align:center}
+h1,h2,h3,p,figure{margin:0}
+h1,dialog h2{font:normal clamp(38px,4.8vw,60px)/1.06 var(--serif);letter-spacing:-.048em}
+.intro p{margin-top:10px;color:var(--secondary);font-size:clamp(14px,1.34vw,16px);line-height:1.45}
+.stage{display:grid;align-items:center;justify-content:center;grid-template-columns:minmax(0,1fr) minmax(228px,23%) minmax(0,1fr);column-gap:clamp(18px,2.2vw,35px);margin:0 auto;max-width:min(100%,calc(clamp(320px,46.8vh,436px)*2 + 338px))}
+figure{min-width:0;width:100%;max-width:436px;margin:auto}
+figcaption{margin-bottom:7px;line-height:1.25}
+figcaption strong{font-size:16px;font-weight:650;letter-spacing:-.02em}
+.dims,.stepper span,.csv{font:12px/1.5 var(--mono);color:var(--secondary)}
+.board{display:block;width:100%;aspect-ratio:1;background:var(--white);border:1px solid #b8c9bf;cursor:crosshair;touch-action:manipulation}
+#after{border-color:#8bad9f}
+.transfer{width:100%;padding-top:26px;text-align:center}
+.track,.equations{display:flex;flex-direction:column;align-items:center;gap:10px}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--secondary);font-weight:700;line-height:1.36;gap:7px}
+.orange-dot{border-radius:100%;width:9px;height:9px;background:var(--highlight)}
+.values{gap:10px;justify-content:center;font:600 clamp(16px,1.55vw,20px)/1.5 var(--mono);letter-spacing:-.05em;white-space:nowrap}
+.values span:last-child{color:#a53a18}
+.values svg{color:var(--secondary);width:26px;stroke-width:1.5}
+.stepper{gap:8px;justify-content:center}
+.stepper span{width:61px;text-align:center}
+.stepper button,.close{width:32px;height:32px;border-radius:100%;border:1px solid #c4d0c8}
+.stepper button:hover,.close:hover{background:var(--soft);border-color:#94b0a3}
+.stepper button svg{width:14px;height:14px}
+.rule{height:1px;background:var(--line);width:68%;margin:clamp(19px,2.95vh,30px) auto}
+.equations .kicker{margin-bottom:3px}
+.formula{font:20px/1.28 var(--serif);white-space:nowrap;letter-spacing:-.012em}
+.formula b{font-weight:normal;color:var(--green)}
+.formula i{font-style:italic}
+.choices{margin-top:clamp(18px,3.4vh,34px)}
+.stripHead{margin-bottom:11px}
+.stripHead h2{font-size:17px;letter-spacing:-.025em;font-weight:650}
+.slide button{width:30px;height:30px;border:0;border-radius:5px}
+.slide button svg{width:17px;height:17px}
+.slide{gap:2px}
+.slide span{font-size:13px;color:var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(4px,.61vw,9px)}
+.thumb{display:flex;flex-direction:column;min-width:0;border-radius:5px;padding:4px 4px 5px;border:1px solid #ccd6cf;background:#fffefa90;gap:3px}
+.thumb svg{display:block;width:100%;height:auto;aspect-ratio:1;stroke:none;overflow:visible}
+.thumb small{font:600 12px/1 var(--mono);letter-spacing:.03em}
+.thumb:hover{background:#fff;border-color:#7caa97}
+.thumb[aria-pressed=true]{background:#e3efe6;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}
+footer{margin-top:20px;padding-top:17px;border-top:1px solid var(--line);font-size:13px;color:var(--secondary)}
+footer a{gap:7px;color:var(--green);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.csv{font-size:10px;padding:1px 4px;border:1px solid var(--line);border-radius:3px}
+dialog{width:min(576px,calc(100vw - 30px));max-height:min(90dvh,890px);padding:32px;border:1px solid var(--line);background:var(--white);border-radius:12px;color:var(--ink);box-shadow:0 24px 92px #12342926}
+dialog::backdrop{background:rgb(12 34 34/.48)}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:20px;top:21px;background:var(--white)}
+dialog h2{font-size:34px;margin:9px 0 20px}
+dialog h3{font-size:17px;margin:19px 0 6px}
+dialog p{color:#324947;font-size:14px;line-height:1.6;margin-top:9px}
+.tableWrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:13px;line-height:1.35;text-align:right;width:100%;margin:12px 0 4px}
+td,th{padding:6px 5px;border-bottom:1px solid #d8e2da;font-variant-numeric:tabular-nums}
+th{font-weight:650;color:var(--secondary);font-size:12px}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left}
+td:nth-child(2){font:16px/1.3 var(--serif);white-space:nowrap}
+.verified{background:var(--soft);color:var(--green);padding:12px 15px;font-weight:650;font-size:14px;border-radius:5px}
+.verified.fail{color:#8c3008;background:#f8e4db}
+@media(min-width:960px) and (max-height:830px){
+header{height:58px}.intro{margin:16px auto 19px}h1{font-size:46px}.intro p{margin-top:6px;font-size:15px}
+.stage{max-width:min(100%,calc(clamp(305px,45.8vh,383px)*2 + 316px))}.choices{margin-top:15px}.stripHead{margin-bottom:8px}
+footer{margin-top:14px;padding-top:12px}
+}
+@media(max-width:1020px){
+main{padding-inline:24px}.stage{column-gap:16px;grid-template-columns:minmax(0,1fr) 198px minmax(0,1fr)}
+.values{font-size:16px;gap:6px}.values svg{width:21px}.formula{font-size:18px}
+.thumbs{gap:4px}.thumb{padding:3px 2px 5px}.thumb small{font-size:11px}
+}
+@media(max-width:870px){
+.stage{grid-template-columns:1fr 1fr;gap:17px 24px}
+.transfer{grid-row:2;grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6vw;padding-top:1px}
+.track,.equations{gap:5px;min-width:35%}.rule{width:1px;height:74px;margin:0}
+.equations .kicker{margin:0 0 4px}.formula{font-size:20px}
+.values{font-size:18px}.stepper button{width:30px;height:30px}
+.thumbs{max-width:548px;margin:0 auto;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.choices{max-width:548px;margin:23px auto 0}
+.thumb{padding:4px;gap:5px;flex-direction:row}
+.thumb svg{width:65%}
+}
+@media(max-width:590px){
+main{padding:0 16px 20px}header{height:55px}.wordmark{font-size:10px;gap:5px;letter-spacing:.065em}.wordmark svg{width:25px}
+.actions{gap:6px;font-size:12px}.selectbox{max-width:148px}select{padding:6px 21px 6px 7px}.selectbox svg{right:5px;width:13px}
+#review{width:29px}#review svg{width:20px;height:20px}#review span{display:none}
+.intro{text-align:left;margin:18px 0 17px}h1{font-size:clamp(31px,8.9vw,43px);line-height:1.06}.intro p{font-size:13px;margin-top:7px;max-width:395px}
+.stage{gap:15px 10px}figcaption{margin-bottom:6px}figcaption strong{font-size:13px}
+.dims{font-size:10px;letter-spacing:-.02em}.transfer{gap:0;display:grid;grid-template-columns:1fr 1px 1fr}
+.kicker{font-size:9px;gap:4px;letter-spacing:.085em}.orange-dot{width:7px;height:7px}.track,.equations{gap:6px}
+.values{font-size:clamp(12px,3.71vw,17px);gap:3px}.values svg{width:17px}
+.rule{height:78px}.formula{font-size:clamp(14px,4.3vw,19px)}
+.equations .kicker{margin:0}
+.choices{margin-top:17px}.stripHead{margin-bottom:8px}.stripHead h2{font-size:15px}
+.slide span{font-size:12px}.thumbs{gap:6px}.thumb{padding:3px 3px 5px;flex-direction:column;gap:2px}
+.thumb svg{width:100%}.thumb small{font-size:11px}.stepper span{width:48px;font-size:11px}
+footer{margin-top:13px;padding-top:12px;justify-content:flex-end}.hint{display:none}
+dialog{padding:22px 18px}.close{right:12px;top:12px}dialog h2{font-size:28px;margin-bottom:13px}.verified{padding:10px 12px;font-size:13px}
+table,th{font-size:11px}td:nth-child(2){font-size:13px}
+}
+@media(max-width:360px){
+main{padding-inline:11px}.wordmark{font-size:9px;letter-spacing:0}.actions{font-size:11px}.wordmark svg{width:23px}
+.values{font-size:12px}.formula{font-size:14px}.stepper button{width:27px;height:27px}.stage{gap:12px 8px}
+}
+@media print{
+body{background:white}header{height:45px}.actions,footer,.stepper,dialog,.hint{display:none}.intro{margin:18px 0}
+.intro p{display:none}.choices{max-width:100%}.thumbs{grid-template-columns:repeat(5,1fr)}.thumb{break-inside:avoid}
+.thumb svg{width:78px}.thumb{flex-direction:row}.stage{grid-template-columns:1fr 1fr}
+.transfer{display:flex;grid-column:1/-1;justify-content:space-around;grid-row:2}.rule{display:none}
+}
+</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="icon-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="icon-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="icon-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="icon-tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="m7.5 12 3 3 6-6"/></symbol>
+<symbol id="icon-right" viewBox="0 0 33 16"><path d="M1 8h30M24 1l7 7-7 7"/></symbol>
+</defs>
+</svg>
+<main>
+<header>
+<div class="wordmark">
+<svg viewBox="0 0 38 32" aria-hidden="true"><path d="M6 25 14 5l18 17H6Z" fill="#d6e7dc"/><g fill="currentColor"><circle cx="6" cy="25" r="3.1"/><circle cx="14" cy="5" r="3.1"/><circle cx="32" cy="22" r="3.1"/></g><circle cx="16" cy="17" r="3.6" fill="#c7552c"/></svg>
+No three in line</div>
+<div class="actions">
+<label class="selectbox"><select id="example" aria-label="Choose a point set">
+<option value="83">83 dots · 75 × 75</option><option value="77">77 dots · 75 × 75</option><option value="16">16 dots · 14 × 14</option>
+</select><svg aria-hidden="true"><use href="#icon-down"/></svg></label>
+<button id="review" aria-label="Verify the example and read the argument"><svg aria-hidden="true"><use href="#icon-tick"/></svg><span>Check the math</span></button>
+</div>
+</header>
+<div class="intro">
+<h1>One set, fifteen shapes</h1>
+<p>Each layout uses two of six coordinates. Select a dot on either grid to see where it goes.</p>
+</div>
+<section class="stage" aria-label="Linked grid drawings">
+<figure id="original">
+<figcaption><strong>Original</strong><span class="dims" id="startSize"></span></figcaption>
+<div class="surface"><svg tabindex="0" role="img" id="before" class="board" viewBox="0 0 404 404" aria-label="Original layout"></svg></div>
+</figure>
+<section class="transfer" aria-label="Transformation">
+<div class="track">
+<div class="kicker"><i class="orange-dot"></i>Selected dot</div>
+<div class="values" aria-live="polite"><span id="from"></span><svg aria-hidden="true"><use href="#icon-right"/></svg><span id="to"></span></div>
+<div class="stepper">
+<button data-point="-1" aria-label="Previous dot"><svg aria-hidden="true"><use href="#icon-back"/></svg></button>
+<span id="pointCount"></span>
+<button data-point="1" aria-label="Next dot"><svg aria-hidden="true"><use href="#icon-next"/></svg></button>
+</div>
+</div>
+<div class="rule"></div>
+<div class="equations">
+<div class="kicker">New coordinates</div>
+<div id="formX" class="formula"></div>
+<div id="formY" class="formula"></div>
+</div>
+</section>
+<figure id="target">
+<figcaption><strong id="targetName"></strong><span class="dims" id="newSize"></span></figcaption>
+<div class="surface"><svg tabindex="0" role="img" id="after" class="board" viewBox="0 0 404 404" aria-label="New layout"></svg></div>
+</figure>
+</section>
+<section class="choices" aria-labelledby="choose">
+<div class="stripHead"><h2 id="choose">Choose a layout</h2>
+<div class="stepper slide"><button data-slide="-1" aria-label="Previous layout"><svg aria-hidden="true"><use href="#icon-back"/></svg></button>
+<span id="layoutCount"></span>
+<button data-slide="1" aria-label="Next layout"><svg aria-hidden="true"><use href="#icon-next"/></svg></button></div>
+</div>
+<div id="thumbnails" class="thumbs"></div>
+</section>
+<footer>
+<span class="hint">Arrow keys change layouts and move between dots.</span>
+<a id="download" download="layout.csv" href="#"><svg aria-hidden="true"><use href="#icon-save"/></svg>Save selected layout <span class="csv">CSV</span></a>
+</footer>
+</main>
+<dialog id="details" aria-labelledby="dialog-title">
+<form method="dialog"><button aria-label="Close" value="close" class="close"><svg aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+<div class="kicker">What you can verify here</div>
+<h2 id="dialog-title">Fifteen different layouts</h2>
+<div class="verified" id="verification" role="status"></div>
+<p id="howChecked"></p>
+<h3>Why these pairs work</h3>
+<p>Each new coordinate comes from the original <i>x</i> and <i>y</i>. We subtract the smallest value of each coordinate so that it starts at zero. The six formulas use the chosen set’s actual offsets.</p>
+<div class="tableWrap"><table>
+<thead><tr><th>Axis</th><th>Grid coordinate</th><th>Width</th><th>Imbalance</th></tr></thead>
+<tbody id="signature"></tbody>
+</table></div>
+<p id="meaning"></p>
+<h3>Where the upper bound comes from</h3>
+<p id="ceiling"></p>
+<p>The separate research note rules out additional perspective transformations for grids of side 75 or more with at least two more dots than the side length. This viewer checks the displayed examples only.</p>
+</dialog>
+<script>const DATA={"large":[[27,5],[59,27],[69,59],[47,69],[15,47],[2,6],[33,2],[68,33],[72,68],[41,72],[6,41],[17,21],[33,17],[53,33],[57,53],[41,57],[21,41],[5,36],[6,5],[38,6],[69,38],[68,69],[36,68],[24,29],[32,24],[45,32],[50,45],[42,50],[29,42],[24,26],[35,24],[48,35],[50,48],[39,50],[26,39],[3,23],[17,3],[51,17],[71,51],[57,71],[23,57],[11,27],[21,11],[47,21],[63,47],[53,63],[27,53],[4,10],[31,4],[64,31],[70,64],[43,70],[10,43],[0,14],[23,0],[60,23],[74,60],[51,74],[14,51],[8,9],[36,8],[65,36],[66,65],[38,66],[9,38],[7,22],[22,7],[52,22],[67,52],[52,67],[22,52],[9,32],[14,9],[42,14],[65,42],[60,65],[32,60],[0,26],[11,0],[48,11],[74,48],[63,74],[26,63]],"small":[[1,2],[2,1],[2,7],[3,9],[4,2],[6,0],[6,12],[7,8],[8,1],[8,13],[9,3],[9,9],[11,4],[11,13],[12,12],[13,8]]};
+"use strict";
+const $ = selector => document.querySelector(selector);
+const axes = {X:[1,0,1],Y:[0,1,1],D:[1,-1,1],U:[1,1,3],V:[2,-1,3],W:[1,-2,3]};
+const names=Object.keys(axes);
+const pairs=names.flatMap((k,i)=>names.slice(i+1).map(l=>k+l));
+let src, size, fields, boards, at=12, focus=0;
+const modulo=(v,n)=>((v%n)+n)%n;
+const pointLabel=([x,y])=>'('+x+', '+y+')';
+const pad=n=>('0'+n).slice(-2);
+const svgNS="http://www.w3.org/2000/svg";
+function unit(name,coordinates) {
+  const [a,b,den]=axes[name];
+  const raw=coordinates.map(([x,y])=>a*x+b*y);
+  const low=Math.min(...raw);
+  const values=raw.map(v=>(v-low)/den);
+  const width=Math.max(...values);
+  const imbalance=Math.abs(values.reduce((total,v)=>total+2*v-width,0));
+  const rhs=[a,b,-low].reduce((s,v,index)=>{
+    if(!v)return s;
+    const sign=v<0?(s?' − ':'−'):(s?' + ':'');
+    const coefficient=(Math.abs(v)===1 && index<2)?'':String(Math.abs(v));
+    const letter=['<i>x</i>','<i>y</i>',''][index];
+    return s+sign+coefficient+letter;
+  },'');
+  return {values,width,imbalance,formula:den===1?rhs:'('+rhs+') / 3'};
+}
+function fitChart(count) {
+  src=count===16?DATA.small:DATA.large.slice(83-count);
+  const lo=src.reduce(([a,b],[x,y])=>[Math.min(a,x),Math.min(b,y)],[Infinity,Infinity]);
+  src=src.map(([x,y])=>[x-lo[0],y-lo[1]]);
+  size=count===16?14:75;
+  fields=Object.fromEntries(names.map(k=>[k,unit(k,src)]));
+  boards=Object.fromEntries(pairs.map(pair=>[pair,src.map((_,i)=>[...pair].map(k=>fields[k].values[i]))]));
+  focus=0;
+}
+function hull(pts){
+  const sorted=pts.slice().sort(([x,y],[a,b])=>x-a||y-b);
+  const part=seq=>{
+    const q=[];
+    for (const p of seq){
+      while(q.length>=2){
+        const [x,y]=q[q.length-2], [a,b]=q[q.length-1];
+        if ((a-x)*(p[1]-y)>(b-y)*(p[0]-x))break;
+        q.pop();
+      }
+      q.push(p);
+    }
+    q.pop();return q;
+  };
+  return part(sorted).concat(part(sorted.reverse()));
+}
+function chart(pair,mini) {
+  const pts=boards[pair];
+  const margin=mini?14:16;
+  const spacing=(404-2*margin)/(size-1);
+  const screen=([x,y])=>[margin+x*spacing,404-margin-y*spacing].map(k=>+k.toFixed(3));
+  const r=mini?(size===14?14:6.6):(size===14?6.6:3.6);
+  const [a,b]=screen(pts[focus]);
+  let result='<polygon points="'+hull(pts).map(p=>screen(p).join(',')).join(' ')+'" fill="'+(mini?'#d5e7db':'#e3efe6')+'"/>';
+  if(!mini){
+    const tick=size===14?1:5;
+    let path='',major='';
+    for(let i=0;i<size;i++){
+      const [x,y]=screen([i,i]);
+      const d='M'+x+' '+margin+'V'+(404-margin)+'M'+margin+' '+y+'H'+(404-margin);
+      if(i===0||i===size-1||i===(size-1)/2||i%tick===0)major+=d;
+      else path+=d;
+    }
+    result+='<path d="'+path+'" stroke="#82a097" stroke-opacity=".16" stroke-width=".35"/>';
+    result+='<path d="'+major+'" stroke="#93aba2" stroke-opacity=".43" stroke-width=".58"/>';
+    result+='<path d="M'+margin+' '+b+'H'+a+'V'+(404-margin)+'" fill="none" stroke="#ce5933" stroke-width="1.1" stroke-opacity=".72" stroke-dasharray="4 3"/>';
+  }
+  result+='<g fill="'+(mini?'#174542':'#123d3d')+'">'+pts.map((p,i)=>{
+    const [x,y]=screen(p);
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" data-id="'+i+'"/>';
+  }).join('')+'</g>';
+  const R=mini?(size===14?20:14):size===14?9:6.5;
+  result+='<circle cx="'+a+'" cy="'+b+'" r="'+R+'" fill="#eb551e" stroke="#fffefa" stroke-width="'+(mini?4:2.7)+'"/>';
+  return result;
+}
+function refresh() {
+  const f=pairs[at],pos=boards[f][focus];
+  $('#from').textContent=pointLabel(src[focus]);
+  $('#to').textContent=pointLabel(pos);
+  $('#pointCount').textContent=pad(focus+1)+' / '+src.length;
+  $('#layoutCount').textContent=pad(at+1)+' / 15';
+  $('#targetName').textContent='Pair '+f[0]+'·'+f[1];
+  $('#formX').innerHTML='<b>'+f[0]+'</b> = '+fields[f[0]].formula;
+  $('#formY').innerHTML='<b>'+f[1]+'</b> = '+fields[f[1]].formula;
+  for (const [id,key,sz] of [['before','XY','startSize'],['after',f,'newSize']]){
+    const p=$('#'+id);
+    p.innerHTML=chart(key,false);
+    p.setAttribute('aria-label',(id==='before'?'Original':'Transformed')+' grid with '+src.length+' dots. Selected dot '+pointLabel(boards[key][focus])+'. Use the up and down arrows to select a different dot.');
+    $('#'+sz).textContent=[...key].map(K=>fields[K].width+1).join(' × ');
+  }
+  if(!$('#thumbnails').children.length){
+    for(const [i,k]of pairs.entries()){
+      const btn=document.createElement('button');
+      btn.className='thumb';
+      btn.dataset.name=k;
+      btn.setAttribute('aria-label','Choose coordinates '+k[0]+' and '+k[1]);
+      const svg=document.createElementNS(svgNS,'svg');
+      svg.setAttribute('viewBox','0 0 404 404');svg.setAttribute('aria-hidden','true');
+      const text=document.createElement('small');
+      text.textContent=k[0]+'·'+k[1];btn.append(svg,text);
+      btn.addEventListener('click',()=>{at=i;refresh()});
+      $('#thumbnails').append(btn);
+    }
+  }
+  for(const [i,btn]of [...$('#thumbnails').children].entries()){
+    btn.setAttribute('aria-pressed',String(at===i));
+    btn.querySelector('svg').innerHTML=chart(pairs[i],true);
+  }
+  const csv='x,y\n'+boards[f].map(row=>row.join(',')).join('\n')+'\n';
+  $('#download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  $('#download').download='layout-'+src.length+'-'+f+'.csv';
+  $('#verification').textContent='';
+}
+function chooseDot(event) {
+  const svg=event.currentTarget;
+  const [x,y]=[event.clientX,event.clientY];
+  const p=new DOMPoint(x,y).matrixTransform(svg.getScreenCTM().inverse());
+  const pts=boards[svg.id==='before'?'XY':pairs[at]];
+  let best=Infinity, index=0;
+  pts.forEach(([x,y],i)=>{
+    const k=372/(size-1);
+    const delta=(16+k*x-p.x)**2+(388-k*y-p.y)**2;
+    if (delta<best){best=delta;index=i}
+  });
+  focus=index;refresh();
+}
+function canonical(points) {
+  const options=[];
+  for(const i of [0,1])for(const sx of [1,-1])for(const sy of [1,-1]){
+    const p=points.map(q=>[sx*q[i],sy*q[1-i]]);
+    const lo=Math.min(...p.map(t=>t[0])),bottom=Math.min(...p.map(t=>t[1]));
+    options.push(p.map(([x,y])=>100*(x-lo)+y-bottom).sort((x,y)=>x-y).join(','));
+  }
+  return options.sort()[0];
+}
+function verify() {
+  let triples=0;
+  const shapes=new Set();
+  for(const key of pairs){
+    const b=boards[key];
+    if(new Set(b.map(p=>p.join(','))).size!==src.length)throw new Error('Two points coincide.');
+    for(const v of b.flat())if(!Number.isInteger(v)||v<0||v>=size)throw new Error('A point left the grid.');
+    for(let i=0;i<b.length;i++){
+      const [x,y]=b[i];
+      for(let j=0;j<i;j++){
+        const [u,v]=b[j];
+        for(let k=0;k<j;k++){
+          const [s,t]=b[k];
+          if ((x-s)*(v-t)===(u-s)*(y-t))throw new Error('A triple is collinear.');
+          triples++;
+        }
+      }
+    }
+    shapes.add(canonical(b));
+  }
+  if (shapes.size!==15)throw new Error('Two layouts match.');
+  return triples;
+}
+function detail(){
+  const status=$('#verification');
+  try {
+    const total=verify();
+    status.classList.remove('fail');
+    status.textContent=total.toLocaleString('en-US')+' triples checked · 0 collinear · 15 distinct shapes';
+  }catch(e){
+    status.textContent=e.message;status.classList.add('fail');
+  }
+  $('#howChecked').textContent='The page tested every triple in each '+src.length+'-dot layout using its exact integer coordinates. It also compared the sets in all eight orientations of the square, shifting each to the lower left before comparing.';
+  $('#signature').innerHTML=names.map(k=>{
+    const v=fields[k];
+    return '<tr><td>'+k+'</td><td>'+v.formula+'</td><td>'+v.width+'</td><td>'+v.imbalance+'</td></tr>';
+  }).join('');
+  $('#meaning').textContent='Width is the distance between the outermost levels. Imbalance is the absolute difference between the total distances to the two ends. Reversing an axis leaves both numbers unchanged. '+(src.length===16?'In this small example some signatures coincide, so the check compares the full sets.':'Here the six signatures are different. Each pair therefore identifies a distinct shape.');
+  $('#ceiling').textContent='Each parallel line holds at most two dots. That forces any nonconstant integer coordinate to span more than half the grid. A counting argument modulo four leaves at most six affine coordinate directions. Choosing two of them gives 15 possible pairs.';
+  $('#details').showModal();
+  $('#details').scrollTop=0;
+}
+function change(s,d){at=modulo(at+s,pairs.length);focus=modulo(focus+d,src.length);refresh()}
+$('#example').addEventListener('change',e=>{fitChart(+e.target.value);refresh()});
+document.querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>change(0,+b.dataset.point));
+document.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>change(+b.dataset.slide,0));
+$('#before').addEventListener('click',chooseDot);
+$('#after').addEventListener('click',chooseDot);
+$('#review').addEventListener('click',detail);
+$('#details').addEventListener('click',e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)e.currentTarget.close();
+});
+document.addEventListener('keydown',e=>{
+  if($('#details').open||e.target.tagName==='SELECT'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const op={ArrowDown:[0,1],ArrowUp:[0,-1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
+  if(op){e.preventDefault();change(...op)}
+});
+fitChart(+$('#example').value);
+refresh();
+</script>
+</body>
+</html>

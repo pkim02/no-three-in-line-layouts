@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\newcommand{\papertitle}{Fifteen layouts for the same points}
+\newcommand{\heading}{PROJECTIVE MAPS \enspace / \enspace GRID GEOMETRY}
+\input{style.tex}
+\usepackage{graphicx}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\Span}{\operatorname{span}_{\ZZ}}
+\newcommand{\width}{\operatorname{wd}}
+\newcommand{\matr}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\hgt}{\mathcal H}
+\newcommand{\sdiv}{\mathcal D}
+\begin{document}
+
+\headline{Fifteen layouts for the same points}
+\minor{A sharp bound on exact projective images of no-three-in-line configurations}
+
+Start with a set of dots on a square grid. No three lie on a straight line. How many different shapes can one get by transforming the plane, if every dot must land exactly on the grid? We count two layouts as the same when a symmetry of the square and a translation carry one set to the other. The dots have no labels.
+
+\rib{\textbf{Theorem.} Let $n\ge75$. Suppose $S$ consists of at least $n+2$ sites in
+$Q_n=\{0,\ldots,n-1\}^2$, with no three collinear. Every nonsingular real projective map sending $S$ into $Q_n$ is affine. There are at most \textbf{15} inequivalent images of $S$. The bound is attained on the $75\times75$ grid both with 77 points and with 83 points.}
+
+\medskip
+\noindent\includegraphics[width=\linewidth]{layout-examples.pdf}
+\minor{Three images of the 83-point set, drawn at the same scale. The red dot tracks one point. The dimensions below each square give the size of the smallest axis-aligned grid containing the image.}
+
+\topic{Why fifteen?}
+An affine layout needs two coordinates. A counting argument modulo four allows at most six choices for a coordinate, up to sign and translation. The $\binom{6}{2}=15$ unordered pairs give the bound. The example on page 3 realizes every pair. The affine bound holds for every $n$ with $m=|S|\ge n+2$.
+
+A projective map can also divide by a linear expression that varies from dot to dot. The harder part is proving that this never helps under the theorem's hypotheses. Pages 4--7 give a finite, computer-assisted argument using the divisors of an integer attached to the map and its inverse.
+
+\topic{Scope}
+Here a projective map acts by a single invertible $3\times3$ matrix on homogeneous coordinates. It must be finite at all selected sites, though its pole line may cross the square elsewhere. The result limits transformations of a fixed set. It leaves open whether the $75\times75$ grid admits 149 or 150 points in general position.
+
+\newpage
+\pagehead{Six choices for a coordinate}
+Write $m=|S|$ and $t=n-1$, so $m\ge t+3$. Fix $p_0\in S$. The difference lattice
+$L=\Span\{p-p_0:p\in S\}$ has rank two. After choosing a basis of $L$, any linear form taking integer values on $L$ is a row of two integers. Write $L^*$ for the group of these forms.
+
+For a real linear form $F$, put $\width(F)=\max_{p\in S}F(p)-\min_{p\in S}F(p)$. Call a nonzero $F\in L^*$ admissible if $\width(F)\le t$. A translation can set its smallest value to zero. Every affine grid layout uses two admissible forms, and any two independent admissible forms give such a layout.
+
+\topic{The short proof for affine maps}
+Every nonzero form in $L^*$ has width strictly greater than $t/2$. Otherwise its values would lie in at most $\fl{t/2}+1$ levels, each a line supporting at most two points. This would give $m\le t+2$. In particular every admissible form is primitive in $L^*$.
+
+Suppose two admissible forms have equal residues up to sign in $L^*/4L^*$. For some $\varepsilon\in\{-1,1\}$, the form $(F-\varepsilon G)/4$ is integral on $L$ and has width at most $t/2$. It must vanish. Thus the residues distinguish the directions up to sign.
+
+\rib{There are 16 residue pairs modulo four. Discard the four pairs with both coordinates even. The remaining 12 come in opposite pairs, giving \textbf{six directions}. Distinct directions are independent by primitivity.}
+
+An interchange or sign change of the output coordinates is a symmetry of the square up to translation. With $r$ directions there are $\binom r2$ choices for labelled points. Removing the labels can identify some of these choices.
+
+\topic{An index restriction needed for the projective case}
+Let $X,Y$ be independent admissible forms and let $\Lambda=(X,Y)(L)\subseteq\ZZ^2$ have index $I$. Both coordinate projections are onto, by primitivity. The lattice therefore has the form $y\equiv a x\pmod I$ with $\gcd(a,I)=1$. Indeed it has a basis $(1,a),(0,I)$.
+
+Minkowski's convex body theorem applied to a diamond gives a nonzero $v\in\Lambda$ of $\ell^1$ norm at most $\fl{\sqrt{2I}}$. Indeed, a diamond of radius $R>\sqrt{2I}$ has area $2R^2>4I$. Apply the theorem and let $R$ decrease to $\sqrt{2I}$, using discreteness of the lattice. The values of $\det(v,\cdot)$ on the image lie in one residue class modulo $I$ and span at most $t\|v\|_1$. Hence
+\[
+m\le 2\bigl(1+t\sqrt{2/I}\bigr).
+\]
+This excludes $I\ge8$. For $I=4,6$ the units are $\pm1$. For $I=7$ they are $\pm1,\pm2$ and the inverses of $\pm2$. After exchanging axes if needed, $(Y-aX)/I$ then has width at most $t/2$, an impossibility. The same argument excludes $a=\pm1$ for $I=5$. We have proved
+\[
+\boxed{I\in\{1,2,3,5\}.}
+\]
+In particular, taking the original coordinate forms bounds the physical index of $L$.
+
+\newpage
+\pagehead{A set that realizes all fifteen pairs}
+The following construction specifies the 83 points using only fourteen starting sites. From each site take the six iterates $R^j(x,y)$ for $0\le j<6$, where
+\[
+R(x,y)=(37+x-y,x).
+\]
+Use the following sites, in the displayed order.
+\[
+\begin{array}{rrrrrrr}
+(5,15)&(2,6)&(17,21)&(5,36)&(24,29)&(24,26)&(3,23)\\
+(11,27)&(4,10)&(0,14)&(8,9)&(7,22)&(9,32)&(0,26)
+\end{array}
+\]
+The union contains 84 distinct sites. Delete $(5,15)$. To get the 77-point example instead, delete the entire first orbit and the site $(2,6)$.
+
+\topic{Checking the example}
+All 84 points have $x+y\equiv2\pmod3$ and $|x-y|\le37$. A direct test on the $\binom{84}{3}=95\,284$ triples gives no zero determinant. The standard-library script \file{example.py} generates the orbits and checks the determinant of each pair of differences. The two subsets inherit the property.
+
+Define the six forms below. Subtract each form's minimum on the selected subset to make its values integers starting at zero.
+\[
+X=x,\quad Y=y,\quad D=x-y,\quad
+U=\frac{x+y}{3},\quad V=\frac{2x-y}{3},\quad W=\frac{x-2y}{3}.
+\]
+The congruence makes the differences of all three fractions integral. Each pair has nonzero determinant, so it preserves the absence of collinear triples.
+
+\topic{How to tell the images apart}
+For a form $F$ use its width and the absolute imbalance
+\[
+b(F)=\left|2\sum_{p\in S} F(p)-m\bigl(\max_S F+\min_S F\bigr)\right|.
+\]
+Neither number changes under translation or reversal of the coordinate. A symmetry of the square can at most exchange the two coordinate signatures of an image.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& $X$ & $Y$ & $D$ & $U$ & $V$ & $W$\\
+\midrule
+83 points, width &74&74&74&44&44&44\\
+83 points, imbalance &64&44&20&36&28&8\\
+\addlinespace
+77 points, width &74&74&74&43&44&44\\
+77 points, imbalance &70&62&8&33&26&18\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In each example all six signatures differ. Each unordered pair therefore gives a distinct shape, even when the point labels are forgotten. Page 9 shows all fifteen images of the larger example. The script also compares the sets directly in all eight orientations.
+
+\newpage
+\pagehead{Two heights for each point}
+We now exclude a non-affine projective map. Suppose such a map sends $S$ onto $S'\subseteq Q_n$. The image also has no collinear triple. On each side translate by a chosen site and use a basis of its full difference lattice. In these coordinates the homogeneous columns $p_i=(x_i,y_i,1)^{\mathsf T}$ on the input side and $p'_i$ on the output side each generate $\ZZ^3$ as a group.
+
+\topic{A primitive matrix and its inverse}
+Four corresponding points determine a projective frame. Their integer coordinates give a rational linear system with a one-dimensional space of solutions for the matrix up to scale. Choose a primitive integral representative $M$. Let $s$ be the positive gcd of its two-by-two minors. Set
+\[
+ H=|\det M|/s,\qquad N=H M^{-1}.
+\]
+The integer $H$ is positive by expansion of the determinant. The matrix $N$ is integral and primitive because it is $\pm\operatorname{adj}(M)/s$. Its adjugate is $\pm(H/s)M$, so $s\mid H$ by primitivity of $M$. The inverse has minor gcd $H/s$ and the same parameter $H$.
+
+There are signed nonzero integers $d_i,e_i$ with
+\[
+Mp_i=d_i p'_i,\qquad Np'_i=e_i p_i,\qquad d_i e_i=H.
+\]
+The scalars are integral by the last coordinate. Each list has gcd one, since the input columns span and the matrices are primitive. We call these scalars the two heights. In particular, the last row of each matrix is primitive. Indeed, a common factor in a list of heights would divide every matrix entry because the corresponding homogeneous columns generate $\ZZ^3$.
+
+\topic{At most four sites per positive divisor}
+A non-affine map has a nonconstant denominator. Each signed height defines an ordinary line and can occur at most twice. The magnitudes divide $H$. Thus, writing $\tau$ for the number of positive divisors, $m\le4\tau(H)$. The argument with a determinant and a projective frame goes back to \con{73}{rStation post 73}. Keeping both heights and dividing out the minor gcd will be useful below.
+
+\topic{Choose lattice axes along a level}
+Apply integral changes of basis of determinant $\pm1$. First put the gradient of the denominator along the first coordinate. Then make the second column vertical on the output side. This gives
+\[
+ M=\matr{\alpha&0&\beta\\ u&c&v\\ g&0&h},\qquad g,c>0.
+\]
+As $\gcd(g,h)=1$, the minors $cg,ch$ force $s\mid c$. The last row of $N$ is $\pm(c/s)(-g,0,\alpha)$, hence $c=s$ and $\gcd(g,\alpha)=1$. Consequently
+\[
+ H=|\alpha h-\beta g|,\qquad \gcd(g,H)=1.
+\]
+The inverse admits the same reduction with $s$ replaced by $H/s$.
+
+\newpage
+\pagehead{From infinitely many maps to 1,518 cases}
+For each $D\mid H$ consider the input sites with $D\mid d_i$. Put
+$r=\gcd(D,s)$, $k=D/r$ and $b_0=\fl{t/k}$. Their normalized $x$-coordinates are congruent modulo $D$ because $d_i=gx_i+h$ and $\gcd(g,D)=1$. Subtracting the second rows of $Mp_i$ shows their $y$-coordinates are congruent modulo $k$.
+
+Write physical coordinates as $P_i=O+x_i A+y_i B$, with $A,B$ an integral basis for the difference lattice. A primitive normal $\nu$ to $B$ satisfies
+\[
+J=|\nu\cdot A|=\frac{|\det(A,B)|}{\gcd(B_1,B_2)}\in\{1,2,3,5\}
+\]
+by page 2. The physical sites in the group have common residues modulo $k$ in both coordinates. Subtracting those residues and dividing by $k$ gives sites in $[0,b_0]^2$ with $\nu\cdot P$ constant modulo $r$. This last condition defines a coset of a lattice of index $r$.
+
+\topic{A bound for one group}
+Let $C(D,s)$ be an upper bound on the size of this group. The diamond argument of page 2 lets us take
+\[
+C(D,s)\le 2\left(1+\fl{\frac{b_0\fl{\sqrt{2r}}}{r}}\right)
+\le 2+\frac{2t\fl{\sqrt{2r}}}{D}.
+\]
+Use 1 when $b_0=0$ and 2 when $b_0^2<r$. A nonzero triangle determinant in the coset is at least $r$ in magnitude and at most $b_0^2$ in the square. For the latter fact, maximize the absolute determinant one coordinate at a time, reducing to the corners. For $r\le100$ the checker also uses the largest shortest $\ell^1$ length over all index-$r$ lattices. It enumerates bases $(a,0),(b,c)$ with $ac=r$ and $0\le b<a$, minimizing the horizontal distance to $a\ZZ$ at each height $jc$.
+
+\topic{Prime powers}
+Let $w=v_p(H)>0$ and $j=v_p(s)$. For $1\le i\le w$, the two groups with input multiple $p^i$ and output multiple $p^{w+1-i}$ cover all points. Thus
+\[
+ t+3\le C(p^i,s)+C(p^{w+1-i},H/s).
+\]
+For $p\ge11$, invert if necessary to make $j<w$ and take $i=j+1$. The input term is at most $2+2t/p$ since $\fl{\sqrt{2p^j}}\le p^j$. The right side is at most $4+2t(1/11+5/13)<t+3$ for $t\ge74$, using $\fl{\sqrt{2r}}/r\le5/13$ for integers $r\ge11$ (check $11$ through $13$, then use $\sqrt{2/r}$).
+
+For $p=2,3,5,7$ take $p^a=64,81,125,49$, respectively. If $w\ge2a-1$, the two groups at $p^a$ cover all sites and give at most $4+4t\sqrt{2/p^a}<t+3$. Test the remaining pairs $(w,j)$ with the linear bound above at $t=74$. A failed test persists for larger $t$ because the summed intercept is 4. Including $w=0$, the four lists have sizes $28,11,4,3$. The largest exponents in these lists are $7,4,2,1$. They give $\tau(H)\le240$, hence $n\le958$. Keeping $s\le H/s$ by inversion and $4\tau(H)\ge77$ leaves 1,518 pairs $(H,s)$.
+
+\newpage
+\pagehead{What a repeated height forces}
+Write $z_d$ for the number of points with $|d_i|=d$, for each positive divisor $d$ of $H$. We have $0\le z_d\le4$. The preceding page supplies two families of inequalities
+\[
+\sum_{D\mid d} z_d\le C(D,s),\qquad
+\sum_{E\mid H/d} z_d\le C(E,H/s).
+\]
+Both sums run over $d\mid H$ satisfying the indicated condition. The integer covers on page 7 first test these inequalities alone. Every case left has $H$ even and is impossible under the additional bounds $z_d\le2$ for all $d$.
+
+\topic{A common integral center}
+Some magnitude must therefore occur at least three times. Both signs occur, with one sign repeated. Since every $d_i\equiv h\pmod g$, we get $g\mid2h$, hence $g\mid2$. But $H$ is even and $\gcd(g,H)=1$, so $g=1$. The same holds on the other side.
+
+Now $x_i=d_i-h$. The minor $uh-v$ is divisible by $s$, and the second coordinate of $Mp_i$ is divisible by $d_i$. Thus
+\[
+ d_i\mid s\left(y_i+\frac{v-uh}{s}\right).
+\]
+In physical coordinates this gives a fixed integral $C$ and integers $j_i$ with
+\[
+P_i=C+d_i A+k_i j_i B,\qquad k_i=\frac{|d_i|}{\gcd(|d_i|,s)}.
+\]
+Up to square symmetries, the primitive vector along $B$ is $(a,-b)$, $a\ge b\ge0$. Set $\nu=(b,a)$ and $W=t(a+b)$. Since one signed height repeats, $1\le a\le t$. Every level has $\nu\cdot P_i=\nu\cdot C\pm J|d_i|$, with $J$ from page 5. Both signs occur, so $0<\nu\cdot C<W$.
+
+\topic{The multiplicity test}
+For magnitude $d$ put $k=d/\gcd(d,s)$. The level can occur only if $d<W$. Repetition on one line requires $ka\le t$, and both signs need $2d\le W$. A repeated line is at least $kab$ in projection from each end of $[0,W]$, since two points on it differ by a nonzero multiple of $k(a,-b)$. Three points require $2d+kab\le W$ and four require $2d+2kab\le W$, in both cases with repetition possible.
+
+\topic{A sharper group bound for this direction}
+In the scaled square of page 5 take a shortest nonzero $\ell^1$ displacement $(-j,i)$ with $ai-bj\equiv0\pmod r$. The values of $iX+jY$ lie in one residue modulo $r$ by taking determinants. Translate their full range to $[0,w]$, $w=b_0(|i|+|j|)$. Each occupied level gives one point, with a possible second only in $[|ij|,w-|ij|]$ and only if $b_0\ge\max(|i|,|j|)$. Indeed a smaller step along that line would contradict minimality. Maximize the sum of these two level counts over the common residue.
+
+For example, $[0,w]$ contains $\fl{w/r}+1$ integers of a fixed residue exactly when that residue lies in $[0,w\bmod r]$. The corresponding condition for the shorter interval is obtained by shifting its left endpoint to zero. If the two conditions cannot hold together, subtract one from the sum of their separate maxima.
+
+\newpage
+\pagehead{How the finite check closes}
+\topic{Integer upper bounds}
+Each inequality from a divisor group has a nonnegative cost, its upper bound. A singleton costs the best individual bound so far, including the two groups containing that magnitude as an endpoint. Assign integer weights to group inequalities. If the total weight covering a magnitude is below $12\,000$, make up the shortfall with its singleton. For any such cover,
+\[
+ 12\,000\sum_d z_d\ \le\ \sum_{\text{rows }j} \text{weight}_j\,\text{cost}_j.
+\]
+A strict upper bound below $12\,000(t+3)$ on the right excludes the case. A numerical simplex routine proposes weights. Rounding is harmless because the program completes the coverage and recomputes the bound in integer arithmetic.
+
+For each $(H,s)$ the program covers the interval $74\le t\le4\tau(H)-3$. It may use the group bounds at a larger $t$ to test a smaller target population. It subdivides any interval that survives. At a single $t$ it tests the two-per-magnitude restriction on page 6, then enumerates primitive pairs $(a,b)$ separately for each side. To cover many choices at once it takes the maximum of each upper bound over the relevant choices. The resulting inequalities hold for every choice in that collection. Surviving pairs of directions are tested together. A bound on the output magnitude $H/d$ constrains precisely the same count $z_d$ as its input partner.
+
+\topic{Checking actual sites in the last cases}
+The last test restores the position of the center $C$. Fix a direction, a possible $J\in\{1,2,3,5\}$ and $z=\nu\cdot C$ between 1 and $W-1$. Choose integers $u,c$ with $bu-ac=1$. Along with $\nu\cdot P$, the functional $R(P)=cX+uY$ gives an integral coordinate system of determinant one.
+
+The two chosen coordinates have an integral inverse. Thus any point with coordinates $Z,R$ has physical position $(uZ-aR,bR-cZ)$. This gives a direct way to enumerate the points of a level.
+
+It suffices to try $R(C)$ modulo $H/s$, since every $k_i$ divides $H/s$. For each $d$ and each sign, keep all cells $P$ of the square satisfying
+\[
+\nu\cdot P=z\pm Jd,\qquad R(P)\equiv R(C)\pmod{d/\gcd(d,s)}.
+\]
+Count at most two such cells per sign. For each divisor group take the union of its eligible cells. On any parallel family of lines, summing the smaller of two and the number of eligible cells on each line gives another valid cost. The checker uses short normals as on page 6, with modulus $Jr$. Discard center choices that cannot hold $t+3$ sites, then maximize each cost over those left. The same integer cover test finishes the proof.
+
+\rib{\textbf{Result of the check.} Of 1,518 parameter pairs, 231 require directions for at least one side length. There are 3,236 such triples $(t,H,s)$. The independent replay enumerated the actual cells for 63 choices of parameters and direction. No case survived.}
+
+The denominator must therefore be constant. Combining this with page 2 proves the theorem.
+
+\newpage
+\pagehead{Denser sets on the $75\times75$ grid}
+Extra points reduce the number of directions that can fit. Here are further upper bounds, with no claim that all are attained.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Number of sites & Direction bound & Layout bound\\
+\midrule
+$77$--$96$   &6&15\\
+$97$--$99$   &5&10\\
+$100$--$118$ &4&6\\
+$119$--$150$ &3&3\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Choose admissible $X,Y$ of maximum index $I$ and translate each into $[0,74]$. Every further direction is represented by $(aX+bY)/I$. By Cramer's rule $|a|,|b|$ are the indices with $Y,X$ respectively, so both belong to $\{1,2,3,5\}$ and are at most $I$. We ignore constants in forms.
+
+\topic{Indices five and three}
+If $I=5$, change signs so $X+2Y$ is constant modulo 5. Then $(X+2Y)/5$ has width at most $222/5$, giving at most 45 levels and 90 sites.
+
+If $I=3$, arrange that $X+Y$ is constant modulo 3. Its 149 possible integer values include at most 50 levels in one residue class. Any class with 50 contains $0$ or $148$, which can carry only one site. Thus $m\le99$. Integrality requires $a\equiv b\pmod3$. Listing the pairs with absolute values $1,2,3$ and removing proportional rows leaves
+\[
+(X+Y)/3,\quad (2X-Y)/3,\quad (X-2Y)/3,\quad X-Y.
+\]
+Six directions require $X-Y$ to fit as well. Swapping $X,Y$ if needed gives $A-74\le X-Y\le A$ for some $37\le A\le74$. The change $(X,Y)\mapsto(74-Y,74-X)$ preserves $X-Y$ and exchanges residues 0 and 1 of $X+Y$ modulo 3. It suffices to check residues 0 and 2. For these 76 regions, \file{hexagons.py} verifies nonnegative weights on lines with total incident weight at least $10^6$ per site. Twice the total line weight is at most $96\,674\,366$, so $m\le96$.
+
+\topic{Indices two and one}
+For $I=2$ the only extra directions are $(X\pm Y)/2$. Both fit. Write $V(F)$ for the sum of squared deviations from the mean. Every admissible form satisfies
+\[
+L_m=\frac{m(m^2-4)}{48}\le V(F)\le U_m=\frac{75(75^2-1)}6-L_{150-m}.
+\]
+For the lower bound, split the sorted values into odd and even ranks. Each list of length $k$ is strictly increasing and contributes at least $k(k^2-1)/12$ about its own mean. For the upper bound center at 37 and subtract the missing entries from two copies of every grid value. Summing the two half-diagonal variances gives $(V(X)+V(Y))/2$, so $2L_m\le U_m$, forcing $m\le118$. If $I=1$, at most one of $X\pm Y$ can fit since together they have index two.
+
+\topic{If a 149-point set has a third direction}
+Center the grid at zero and reverse one axis if necessary. The third coordinate is $z=x+y-q$ with $q$ integral. In each of the three projections every level occurs twice except one singleton. Write $a,b,c$ for those singleton levels. Summing gives $149q=c-a-b$. Its right side has magnitude at most 111, so $q=0$ and $c=a+b$. Thus the three singleton lines meet at $(a,b)$. This does not guarantee that the point can be added legally.
+
+\newpage
+\pagehead{All fifteen images of the 83 points}
+\minor{Each panel uses the same $75\times75$ square. Subtract the minimum of each coordinate on the set. The red point starts at $(27,5)$ and its new coordinates appear beneath each panel.}
+\medskip
+
+\noindent\includegraphics[width=\linewidth]{layout-atlas.pdf}
+
+\topic{Reproduction}
+With Python 3 and a C++20 compiler, run the following commands in the accompanying directory. The last command covers every side length in the theorem. The divisor count already excludes all sides greater than 958.
+\begin{flushleft}
+\small\ttfamily
+python3 example.py\\
+python3 hexagons.py\\
+c++ -std=c++20 -O3 verify.cpp -o verify\\
+./verify
+\end{flushleft}
+The C++ run ends with \file{VERIFIED 0} when no cases remain. The optional replay uses a separate implementation of the bounds and exact integer weights. Neither check is a formal proof in a proof assistant.
+
+\topic{Sources and status}
+\small
+The projective frame and divisor argument were presented by \con{73}{u/lattice\_lift\_research, rStation post 73} (18 October 2026), which gives an asymptotic obstruction. The present calculation uses both lattices to obtain a finite threshold. The modular counting idea is related to \href{https://arxiv.org/abs/0901.1375}{Draisma, McAllister and Nill on minimum lattice width} and to \href{https://arxiv.org/abs/1810.09011}{Gaster and coauthors on $k$-Farey graphs}. For earlier checkerboard methods see \href{https://arxiv.org/abs/2605.09215}{Prellberg}, \href{https://arxiv.org/abs/2609.12340}{Aujla, Prellberg and Sandhu} and \con{139}{rStation post 139}.
+
+This is an unrefereed research draft. OpenAI Codex assisted with the search, mathematical argument, code and writing. The literature check does not establish priority.
+\end{document}
+
